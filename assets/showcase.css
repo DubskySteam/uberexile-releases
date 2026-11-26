@@ -1,0 +1,144 @@
+/* Home showcase: inventory slots (tablist) + the selected tool's tooltip. */
+/* Showcase: inventory slots + the hovered tool's tooltip. */
+.section {
+  padding-block: 5rem;
+  border-top: 1px solid var(--border);
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: var(--measure);
+  margin: 0.75rem 0 2.5rem;
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.inventory {
+  display: grid;
+  grid-template-columns: repeat(4, 6.5rem);
+  gap: 4px;
+  padding: 10px;
+  background: #0b0a08;
+  border: 1px solid var(--frame);
+  box-shadow: inset 0 0 2.5rem #000;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.45rem;
+  aspect-ratio: 1;
+  padding: 0.4rem;
+  border: 1px solid #2a231b;
+  background: radial-gradient(circle at 50% 40%, #1d1a2a, #12101a 70%);
+  color: var(--accent);
+  font: 0.72rem / 1.2 var(--sans);
+  cursor: pointer;
+  transition:
+    border-color 160ms,
+    color 160ms,
+    background 160ms;
+}
+
+.slot .icon {
+  width: 2.3rem;
+  height: 2.3rem;
+  transition: transform 220ms var(--ease-out);
+}
+
+.slot .name {
+  color: var(--muted);
+  text-align: center;
+}
+
+.slot:hover .icon {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.slot[aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: radial-gradient(circle at 50% 40%, #3a2c1a, #15110c 75%);
+  box-shadow: inset 0 0 1.2rem #c8a45a33;
+}
+
+.slot[aria-selected="true"] .name {
+  color: var(--text);
+}
+
+/* Autoplay progress on the active slot. */
+.slot[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+[data-autoplay].is-playing .slot[aria-selected="true"]::after {
+  animation: fill var(--autoplay, 6s) linear forwards;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.js .inventory .slot {
+  animation: drop 420ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 60ms);
+  animation-play-state: paused;
+}
+
+.js .showcase.is-in .inventory .slot {
+  animation-play-state: running;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Without JS: no inventory, all tooltips in a grid. */
+html:not(.js) .inventory {
+  display: none;
+}
+
+html:not(.js) .showcase,
+html:not(.js) .panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 56rem) {
+  .showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .slot .name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .inventory .slot {
+    animation: none;
+  }
+}

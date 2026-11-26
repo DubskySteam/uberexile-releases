@@ -2,7 +2,7 @@
 // Edit CONFIG only; the pages work without JS (links fall back to the releases page).
 const CONFIG = {
   releasesRepo: 'DubskySteam/uberexile-releases',
-  discordInvite: 'https://discord.gg/TODO',
+  discordInvite: 'https://discord.gg/sPABykE3js',
 };
 
 const releasesPage = `https://github.com/${CONFIG.releasesRepo}/releases/latest`;
