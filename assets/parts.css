@@ -1,0 +1,248 @@
+/* Item-tooltip cards, hero, roadmap, FAQ and credits layouts. */
+
+/* Tooltip: centred like an in-game item tooltip. Name band, property lines, mod lines, flavour. */
+.tip {
+  background: var(--panel-deep);
+  border: 1px solid #5a3a20;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.tip-head {
+  background: var(--unique-band);
+  border-bottom: 1px solid #5a3a20;
+  padding: 0.55rem 1rem 0.6rem;
+  color: var(--unique);
+  font-family: var(--serif);
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+}
+
+.tip-head h2,
+.tip-head h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.tip-head p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tip-body {
+  padding: 0.75rem 1.1rem 0.9rem;
+}
+
+.tip-body p {
+  margin: 0.1rem 0;
+}
+
+.tip-body hr {
+  width: 55%;
+  margin: 0.65rem auto;
+  border: 0;
+  border-top: 1px solid #5a3a20;
+}
+
+.prop {
+  color: var(--muted);
+}
+
+.prop b {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.mod {
+  color: var(--mod);
+}
+
+.corrupted {
+  color: var(--corrupted);
+}
+
+.flavour {
+  color: var(--unique);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding-block: 5rem 5.5rem;
+}
+
+.hero .tip {
+  box-shadow: 0 1.5rem 3rem -1.5rem #000;
+  animation: hover-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+}
+
+@keyframes hover-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+/* Feature grid */
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.feature figure {
+  margin: 0 0 0.75rem;
+}
+
+.feature figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.sockets {
+  display: inline-flex;
+  gap: 0.3rem;
+  vertical-align: -0.1em;
+}
+
+.sockets i {
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* Discord band */
+.community {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.community p {
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+  max-width: 44rem;
+}
+
+/* Roadmap: status groups in release order */
+.road {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 48rem;
+}
+
+.road > li {
+  position: relative;
+  padding: 0 0 2.25rem 2rem;
+  border-left: 1px solid var(--border);
+}
+
+.road > li::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: 0.35rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--dot, var(--border));
+}
+
+.road > li[data-status="done"] {
+  --dot: var(--socket-g);
+}
+
+.road > li[data-status="next"] {
+  --dot: var(--accent);
+}
+
+.road > li[data-status="blocked"] {
+  --dot: var(--socket-r);
+}
+
+.road .status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.15rem 0 0.5rem;
+}
+
+.road ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+/* FAQ */
+.faq {
+  max-width: var(--measure);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font: 600 1.1rem var(--serif);
+  list-style-position: outside;
+}
+
+.faq details p,
+.faq details ul {
+  color: var(--muted);
+  margin: 0.75rem 0 0;
+}
+
+/* Credits */
+.credits dl {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.credits dt {
+  font: 600 1.1rem var(--serif);
+  margin-top: 1.5rem;
+}
+
+.credits dd {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.credits h3 {
+  margin-top: 3rem;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .tip {
+    animation: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .hero,
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    gap: 2.5rem;
+    padding-block: 3rem 3.5rem;
+  }
+}
