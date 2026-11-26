@@ -79,6 +79,9 @@ function setupSwitcher(root) {
     else activate(index + step, true);
   });
 
+  // Reading a panel (or zooming its screenshot) pauses autoplay, like hovering a tab does.
+  for (const panel of tabs.map(panelOf)) panel?.addEventListener('pointerenter', stop);
+
   activate(index);
 
   const every = Number(root.dataset.autoplay);

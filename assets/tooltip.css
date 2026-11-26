@@ -128,24 +128,88 @@
   }
 }
 
-/* WEB-03: screenshot thumbnail at the top of the tooltip body; click opens the 1200x750 WebP. */
+/* WEB-03: screenshot thumbnail at the top of the tooltip body; click opens the 1200x750 WebP.
+   Hover (or keyboard focus) zooms it over the card with a slight overshoot, glow and sheen. */
 .tip-shot {
+  position: relative;
+  z-index: 1;
   max-width: 20rem;
   margin: 0.2rem auto 0.8rem;
 }
 
 .tip-shot a {
+  position: relative;
   display: block;
+  overflow: hidden;
   border: 1px solid var(--frame);
-  transition: border-color 160ms;
-}
-
-.tip-shot a:hover {
-  border-color: var(--accent);
+  cursor: zoom-in;
+  transform-origin: 50% 0;
+  transition:
+    transform 260ms var(--ease-out),
+    border-color 260ms,
+    box-shadow 260ms;
 }
 
 .tip-shot img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Light sweep across the image while it zooms. */
+.tip-shot a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, #fff2 50%, transparent 65%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+.tip-body > :not(.tip-shot) {
+  transition: opacity 260ms var(--ease-out);
+}
+
+@media (hover: hover) and (min-width: 56rem) {
+  .tip-shot:hover,
+  .tip-shot:focus-within {
+    z-index: 5;
+  }
+
+  .tip-shot a:hover,
+  .tip-shot a:focus-visible {
+    border-color: var(--accent);
+    transform: scale(2);
+    box-shadow:
+      0 0 0 1px #c8a45a55,
+      0 0 1.5rem #c8a45a33,
+      0 1.5rem 3rem #000c;
+    transition:
+      transform 520ms cubic-bezier(0.34, 1.32, 0.5, 1) 60ms,
+      border-color 300ms 60ms,
+      box-shadow 520ms 60ms;
+  }
+
+  .tip-shot a:hover::after,
+  .tip-shot a:focus-visible::after {
+    transform: translateX(110%);
+    transition: transform 900ms var(--ease-out) 160ms;
+  }
+
+  /* The rest of the tooltip steps back while the shot is zoomed. */
+  .tip-body:has(.tip-shot a:hover, .tip-shot a:focus-visible) > :not(.tip-shot) {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tip-shot a,
+  .tip-shot a:hover,
+  .tip-shot a:focus-visible {
+    transition: none;
+  }
+
+  .tip-shot a::after {
+    display: none;
+  }
 }
