@@ -127,3 +127,16 @@
     transition: none;
   }
 }
+
+/* WEB-03: screenshot above the tooltip head. 1200x750 WebP, scaled to the card. */
+.tip-shot {
+  margin: 0;
+  border-bottom: 1px solid var(--frame);
+  background: #000;
+}
+
+.tip-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

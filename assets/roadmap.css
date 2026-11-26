@@ -230,3 +230,8 @@
     transition: none;
   }
 }
+
+/* Shipped card: release highlights under the tool chips. */
+.chips + .points {
+  margin-top: 0.9rem;
+}
